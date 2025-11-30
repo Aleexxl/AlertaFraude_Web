@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Novedad - AlertaFraude</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Consultar Novedad</h1>
+
+        <form method="POST" action="{{ url_for('do_consultar') }}">
+            <label for="tipo">Tipo de Entidad a Consultar:</label>
+            <select id="tipo" name="tipo" required>
+                <!-- Usamos una lista de tipos fijos para simplificar, Flask ignorará esto pero es bueno tenerlo -->
+                <option value="Cualquiera">Cualquiera (Busca en todos los tipos)</option>
+                <option value="Número Telefónico">Número Telefónico</option>
+                <option value="Correo Electrónico">Correo Electrónico</option>
+                <option value="Sitio Web (URL)">Sitio Web (URL)</option>
+                <option value="Persona/Organización">Persona/Organización</option>
+            </select>
+            
+            <label for="valor">Valor a Consultar (Ejemplo: El número, el email, la URL):</label>
+            <input type="text" id="valor" name="valor" required>
+            
+            <button type="submit" class="btn-primary">Buscar</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado {{ resultado.clase }}">
+                <h3>Estado de la Consulta: {{ resultado.estado }}</h3>
+                
+                {% if resultado.clase == 'riesgo' %}
+                    <p>🚨 **¡ALERTA!** Esta entidad está reportada como Maliciosa.</p>
+                    <div class="resultado-detalle">
+                        <p><strong>Tipo:</strong> {{ resultado.datos.tipo }}</p>
+                        <p><strong>Valor:</strong> {{ resultado.datos.valor }}</p>
+                        <p><strong>Reportado como:</strong> {{ resultado.datos.descripcion }}</p>
+                        <p><small>Registrado por {{ resultado.datos.user_id }} el {{ resultado.datos.fecha_registro }}</small></p>
+                    </div>
+                {% else %}
+                    <p>✅ **TRANQUILIDAD RELATIVA:** {{ resultado.mensaje }}</p>
+                    <p>Valor buscado: <strong>{{ resultado.valor_buscado }}</strong></p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <a href="{{ url_for('dashboard') }}" class="logout-link">Volver al Panel Principal</a>
+    </div>
+</body>
+</html>

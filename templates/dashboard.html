@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AlertaFraude</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenido, {{ username }}</h1>
+        <h2>Selecciona una Opción</h2>
+
+        <div class="menu-grid">
+            <a href="{{ url_for('register_novedad') }}" class="menu-item register-link">
+                Registrar Novedad
+                <p><small>Reporta un fraude o intento de estafa.</small></p>
+            </a>
+            <a href="{{ url_for('consultar_novedad') }}" class="menu-item consult-link">
+                Consultar Novedad
+                <p><small>Verifica si un número o sitio web está reportado.</small></p>
+            </a>
+        </div>
+        
+        <a href="{{ url_for('logout') }}" class="logout-link">Cerrar Sesión</a>
+    </div>
+</body>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertaFraude - Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AlertaFraude</h1>
+        <h2>Iniciar Sesión</h2>
+        {% if error %}
+            <div class="message error">{{ error }}</div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('login') }}">
+            <label for="username">Usuario:</label>
+            <input type="text" id="username" name="username" required>
+            
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" name="password" required>
+            
+            <button type="submit" class="btn-primary">Ingresar</button>
+        </form>
+
+        <div class="imagen-fondo">
+            <!-- Imagen de fondo/logo, usa img001.jpg como placeholder -->
+            <img src="{{ url_for('static', filename='img/img001.jpg') }}" alt="Seguridad Digital">
+        </div>
+    </div>
+</body>
+</html>

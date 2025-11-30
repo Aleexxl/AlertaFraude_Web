@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Novedad - AlertaFraude</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Registrar Novedad</h1>
+        {% if mensaje %}
+            <div class="message success">{{ mensaje }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('register_novedad') }}">
+            <label for="tipo">Tipo de Entidad Maliciosa:</label>
+            <select id="tipo" name="tipo" required>
+                {% for t in tipos %}
+                    <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+            
+            <label for="valor">Valor de la Entidad (Ejemplo: El número telefónico o la URL):</label>
+            <input type="text" id="valor" name="valor" required>
+            
+            <label for="descripcion">Descripción del Incidente (¿Cómo te intentaron estafar?):</label>
+            <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+            
+            <button type="submit" class="btn-primary">Reportar Novedad</button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="logout-link">Volver al Panel Principal</a>
+    </div>
+</body>
+</html>
